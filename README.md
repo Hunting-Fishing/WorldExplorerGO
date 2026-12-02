@@ -1,69 +1,47 @@
 # WorldExplorerGO
 
-**A Pokémon GO-style real-world educational exploration app.**
+**A real-world educational exploration app.**
 
 Use the real map already on your phone. Overlay icons for real points of interest. Collect knowledge about trees, rare flowers, state flowers, rocks, bugs, landmarks, history, waterfalls, and more by going outside.
 
 > Tagline: *"Gotta Learn 'Em All!"*
 
 ## Core Principle
-**Nothing about the world is created.** The app uses the device’s actual map (Google Maps, Apple Maps, or OpenStreetMap) and simply places icon overlays / markers on real locations. All the original work is in the meta-game layer: collection, quests, achievements, dashboard, guilds, and settings.
+**Nothing about the world is created.** The app uses the device’s actual map (Google Maps or OpenStreetMap) and simply places icon overlays / markers on real locations. All original work is in the meta-game layer: collection, quests, achievements, dashboard, guilds, and settings.
 
-### What the app adds
-- Icon overlays on the live map for educational POIs
-- User dashboard
-- Personal collection (ExplorerDex)
-- Quests & challenges
-- Achievements & badges
-- Guilds / groups
-- Settings & profile
+Built with **Flutter** for native iOS and Android. Unity can be considered later if the app takes off and richer AR/3D experiences become a priority.
 
-## Gameplay Loop
-1. Open the map → See real-world map with overlaid icons for nearby flowerbeds, trees, historical sites, waterfalls, etc.
-2. Walk to the marker.
-3. Interact (photo, check-in, or simple confirmation) to collect the entry.
-4. Unlock it in your collection, earn XP, progress quests, and unlock achievements.
-5. Join or form guilds for group challenges.
+## Current Status
+Basic Flutter project structure scaffolded with navigation and screen stubs:
+- Map screen (Google Maps + location)
+- Dashboard
+- Collection (ExplorerDex)
+- Quests
+- Achievements
+- Guilds
+- Settings
 
-Examples of POIs:
-- Flowerbeds containing rare or state flowers
-- Specific tree species
-- Geological formations / rock types
-- Historic landmarks and museums
-- Waterfalls, viewpoints, parks
+## Getting Started
+1. Install Flutter: https://docs.flutter.dev/get-started/install
+2. Clone this repo.
+3. Generate platform folders (if not present):
+   ```bash
+   flutter create . --org com.worldexplorergo --project-name world_explorer_go
+   ```
+4. Get packages:
+   ```bash
+   flutter pub get
+   ```
+5. Add your Google Maps API key (Android & iOS).
+6. Run:
+   ```bash
+   flutter run
+   ```
 
-## Key Features to Build
-- **Map with POI overlays** — Live map + custom markers pulled from OpenStreetMap, OpenTripMap, iNaturalist, or curated lists (state flowers, etc.)
-- **Dashboard** — Level, recent finds, active quests, nearby highlights
-- **Collection** — Card-style album of everything you’ve discovered
-- **Quests & Challenges** — Daily/weekly/location-based goals
-- **Achievements** — Badges for milestones, rare finds, region completion
-- **Guilds** — Groups, shared goals, leaderboards
-- **Settings** — Preferences, privacy, notifications, map style
-
-## Tech Stack
-**Flutter** (iOS + Android)
-
-- Map: `google_maps_flutter` (or `flutter_map` for OSM) — pure overlay of icons on the real map
-- Location: `geolocator`
-- Camera (optional for verification): `camera`
-- Backend: Firebase / Supabase for user data, collections, guilds, quests
-- Data sources: Overpass API (OSM), OpenTripMap, iNaturalist, custom datasets for state flowers etc.
-
-## Asset Needs
-Minimal 3D world assets required. Focus on:
-- Custom map marker icons (SVG/PNG) for categories (flower, tree, rock, historic, water, etc.)
-- Collection card UI
-- Dashboard and quest UI elements
-- Achievement badge graphics
-
-See `ASSETS.md` for free icon and UI sources.
-
-## Project Structure (Flutter)
+## Project Structure
 ```
 lib/
-  main.dart
-  models/
+  main.dart                  # App entry + bottom navigation
   screens/
     map_screen.dart          # Real map + POI overlays
     dashboard_screen.dart
@@ -72,27 +50,30 @@ lib/
     achievements_screen.dart
     guilds_screen.dart
     settings_screen.dart
-  services/
-    poi_service.dart         # Fetch & filter POIs
-    user_service.dart
-    quest_service.dart
+  models/
+    poi.dart
 assets/
-  icons/                     # Marker icons
-  badges/
 docs/
 ```
 
-## Roadmap
-- [ ] Map screen with real map + dynamic POI icon overlays
-- [ ] Basic collection storage and UI
-- [ ] Dashboard
-- [ ] Quests and achievements system
-- [ ] Guilds
-- [ ] Settings
-- [ ] Integration with state flower / rare plant datasets
+## Tech Stack
+- **Flutter** (iOS + Android)
+- Map: `google_maps_flutter`
+- Location: `geolocator`
+- State: Provider (can upgrade to Riverpod)
+- Backend (planned): Supabase for users, collections, quests, guilds
+- POI data: OpenStreetMap Overpass, iNaturalist, custom datasets
 
----
+## Roadmap
+- [x] Project structure & navigation
+- [ ] Dynamic POI markers from real data sources
+- [ ] Collection system + local storage
+- [ ] Quests & achievements
+- [ ] Guilds
+- [ ] Supabase integration
+- [ ] Offline support
+- [ ] Content management
+
+See `docs/DESIGN.md` and `docs/ARCHITECTURE.md` for full design and scaling plan.
 
 **Real world. Real map. Real learning.**
-
-Repository: https://github.com/Hunting-Fishing/WorldExplorerGO
